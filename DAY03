@@ -94,7 +94,7 @@ The seven basic logic gates studied were:
 
 ### TL-Verilog Examples
 
-NOT gate:
+#### NOT Gate
 
 ```text
 $out = !$in1;
