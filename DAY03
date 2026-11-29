@@ -1,629 +1,100 @@
 # Day 03 – Digital Logic Design Using TL-Verilog
 
-## RISC-V Based MYTH Workshop
+## 1. Introduction
 
-**Author:** Pravallika G  
-**Workshop:** RISC-V Based MYTH Workshop  
-**Day:** Day 03  
-**Instructor:** Steve Hoover – Founder, Redwood EDA  
-**Platform:** Makerchip IDE  
-**HDL:** Transaction-Level Verilog (TL-Verilog)
+Day 3 of the RISC-V Based MYTH Workshop focused on understanding digital logic design using Transaction-Level Verilog (TL-Verilog) and the Makerchip IDE.
+
+The session started with the fundamentals of digital logic, including logic gates, Boolean operations and truth tables. These concepts were then used to design combinational circuits such as full adders, multiplexers and arithmetic circuits.
+
+The practical exercises were gradually extended to sequential logic, pipelining, pipeline retiming, validity, clock gating, visualization and hierarchical hardware design.
+
+The main objective was to understand how basic digital logic can be converted into structured hardware designs and how TL-Verilog simplifies the description of pipelined and sequential circuits.
 
 ---
 
-# 1. About Day 03
+## 2. Topics Covered
 
-Day 03 of the RISC-V Based MYTH Workshop focuses on understanding how basic digital logic can be converted into practical hardware designs using **Transaction-Level Verilog (TL-Verilog)**.
-
-The session starts with fundamental digital logic concepts such as logic gates, Boolean expressions and truth tables. These concepts are then used to build larger combinational circuits such as adders and multiplexers.
-
-The exercises gradually move from combinational logic to **sequential circuits**, where previous values are stored and used in later clock cycles. Fibonacci and counter circuits are used to understand feedback and state.
-
-The session then introduces **pipelining**, where a large computation is divided into multiple stages. The Pythagoras calculation is used to understand how pipeline stages improve the timing and throughput of a design.
-
-Later exercises introduce:
-
-- Pipeline signals
+- Digital logic fundamentals
+- Logic gates and truth tables
+- Boolean and Verilog operators
+- Bitwise and logical operations
+- Combinational circuit design
+- Full adder
+- Multi-bit addition
+- Multiplexer
+- Vector operations
+- Combinational calculator
+- Sequential logic
+- Fibonacci sequence
+- Counter
+- Sequential calculator
+- Pipeline design
+- Pythagoras pipeline
 - Pipeline retiming
-- Two-cycle computation
-- Validity
-- Clock-gating concepts
-- Visualization using the Makerchip VIZ tab
-- Hierarchical hardware design
-
-The complete Day 03 activity was performed using the **Makerchip IDE**, which provides compilation, simulation, waveform analysis and pipeline visualization.
-
----
-
-# 2. Objectives
-
-The main objectives of Day 03 were:
-
-- Understand the basic building blocks of digital logic.
-- Learn Boolean and Verilog operators.
-- Implement combinational circuits using TL-Verilog.
-- Understand vector operations.
-- Implement arithmetic operations.
-- Understand sequential logic and clock-based state.
-- Implement Fibonacci and counter circuits.
-- Understand pipeline stages and timing.
-- Learn how pipelining improves throughput.
-- Understand TL-Verilog pipeline notation.
-- Implement a multi-stage Pythagoras calculation.
-- Understand validity-based control.
-- Explore the relationship between validity and clock gating.
-- Create visualizations using `\viz_js`.
-- Understand hierarchical scopes and hardware replication.
+- High-frequency design
+- Pipeline signals and identifiers
+- Counter and calculator pipeline
+- Two-cycle calculator
+- Validity in TL-Verilog
+- Validity and clock gating
+- Pythagoras pipeline with validity
+- Two-cycle calculator with validity
+- Makerchip VIZ visualization
+- Hierarchical design
+- Coordinate replication
 
 ---
 
-# 3. Tools and Technologies
+## 3. Tools and Environment
+
+The following tools and technologies were used during the Day 3 practical session.
 
 | Tool / Technology | Purpose |
 |---|---|
-| Makerchip IDE | Writing, compiling and simulating TL-Verilog |
+| Makerchip IDE | Writing, compiling, simulating and visualizing TL-Verilog designs |
 | TL-Verilog | Hardware description and pipeline design |
-| NAV-TLV | Automatic pipeline visualization |
-| VIZ Tab | Graphical hardware visualization |
-| SystemVerilog | Interface and supporting hardware code |
-| Fabric.js | Graphical objects used by `\viz_js` |
+| SystemVerilog | Supporting hardware interface and simulation |
+| NAV-TLV | Pipeline visualization and analysis |
+| Makerchip VIZ | Visualizing hardware behavior |
+| Fabric.js | Creating graphical objects for visualization |
 
 ---
 
-# 4. Digital Logic Fundamentals
+## 4. Digital Logic Fundamentals
 
-Digital hardware operates using two basic logic values:
+### Objective
 
-- `0` → LOW
-- `1` → HIGH
+To understand the basic logic gates and Boolean operations that form the foundation of digital hardware design.
 
-Logic gates are the basic components from which larger digital circuits are constructed.
+Digital circuits operate using two logic levels:
 
-The seven fundamental gates studied in this exercise were:
+- `0` – LOW
+- `1` – HIGH
 
-| Gate | Expression | Purpose |
+The seven basic logic gates studied were:
+
+| Gate | Operation | Description |
 |---|---|---|
-| AND | `A & B` | HIGH only when both inputs are HIGH |
-| OR | `A \| B` | HIGH when at least one input is HIGH |
+| AND | `A & B` | Output is HIGH when both inputs are HIGH |
+| OR | `A \| B` | Output is HIGH when at least one input is HIGH |
 | NOT | `~A` | Inverts the input |
-| NAND | `~(A & B)` | Inverted AND |
-| NOR | `~(A \| B)` | Inverted OR |
+| NAND | `~(A & B)` | Inverted AND operation |
+| NOR | `~(A \| B)` | Inverted OR operation |
 | XOR | `A ^ B` | HIGH when inputs are different |
 | XNOR | `A ~^ B` | HIGH when inputs are equal |
-
-### Why are logic gates important?
-
-Every digital system is ultimately constructed using combinations of logic gates. A processor, memory unit, arithmetic circuit and control circuit all depend on these basic operations.
-
-Understanding the gates first makes it easier to understand how larger hardware blocks are constructed.
 
 ### Truth Table
 
 | A | B | AND | OR | NAND | NOR | XOR | XNOR |
-|---|---|---:|---:|---:|---:|---:|---:|
+|---|---|---|---|---|---|---|---|
 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
 | 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
 | 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### Boolean and TL-Verilog Operators
+### TL-Verilog Examples
 
-| Operation | TL/Verilog Operator | Example |
-|---|---|---|
-| AND | `&` / `&&` | `$a & $b` |
-| OR | `\|` / `\|\|` | `$a \| $b` |
-| NOT | `~` / `!` | `!$a` |
-| XOR | `^` | `$a ^ $b` |
-| XNOR | `~^` | `$a ~^ $b` |
-| Equality | `==` | `$a == $b` |
-| Conditional | `?:` | `$sel ? $a : $b` |
-
-### Bitwise vs Logical Operators
-
-A **bitwise operator** operates on individual bits of a vector.
-
-A **logical operator** treats its operands as logical conditions and produces a Boolean result.
-
-This difference becomes important when designing datapaths containing multi-bit values.
-
-### Screenshot
-
-> Add the screenshot of your logic-gate/truth-table exercise here.
-
-`![Digital Logic Fundamentals](screenshots/01_logic_gates.png)`
-
----
-
-# 5. Combinational Logic
-
-A combinational circuit produces its output from the **current input values**.
-
-It does not store previous results and does not depend on a clock.
-
-Examples include:
-
-- Adders
-- Multiplexers
-- Comparators
-- Encoders
-- Decoders
-
-The first major combinational exercise was the **Full Adder**.
-
----
-
-# 6. Exercise 1 – Full Adder
-
-A full adder adds three one-bit values:
-
-- `A` – first input
-- `B` – second input
-- `Cin` – carry input
-
-It produces:
-
-- `Sum`
-- `Cout`
-
-### Truth Table
-
-| A | B | Cin | Sum | Cout |
-|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 1 | 0 |
-| 0 | 1 | 0 | 1 | 0 |
-| 0 | 1 | 1 | 0 | 1 |
-| 1 | 0 | 0 | 1 | 0 |
-| 1 | 0 | 1 | 0 | 1 |
-| 1 | 1 | 0 | 0 | 1 |
-| 1 | 1 | 1 | 1 | 1 |
-
-### Equations
+NOT gate:
 
 ```text
-Sum  = A ^ B ^ Cin
-Cout = (A & B) | (B & Cin) | (A & Cin)
-```
-
-### Why is the XOR operator used for Sum?
-
-XOR produces `1` when the inputs are different. This matches the sum-bit behavior of binary addition.
-
-### Why is AND used for Carry?
-
-A carry is generated when two or more input bits are HIGH. The AND combinations detect these conditions.
-
-### Multi-bit Adder
-
-Several full adders can be connected together to form a multi-bit ripple-carry adder.
-
-For example, four full adders can create a 4-bit adder. The carry generated by one stage becomes the carry input of the next stage.
-
-This shows how a simple one-bit circuit can be expanded into a larger arithmetic unit.
-
-### Screenshot
-
-`![Full Adder](screenshots/02_full_adder.png)`
-
----
-
-# 7. Exercise 2 – Multiplexer
-
-A **multiplexer (MUX)** selects one input from multiple inputs.
-
-For a 2:1 MUX:
-
-- `$in1` → first input
-- `$in2` → second input
-- `$sel` → selection signal
-- `$out` → selected output
-
-### Truth Table
-
-| Select | Output |
-|---|---|
-| 0 | `$in2` |
-| 1 | `$in1` |
-
-### TL-Verilog Implementation
-
-```text
-$out = $sel ? $in1 : $in2;
-```
-
-### Understanding the command
-
-The `?:` operator is called the **conditional or ternary operator**.
-
-```text
-$sel ? $in1 : $in2
-```
-
-means:
-
-- If `$sel = 1`, choose `$in1`.
-- If `$sel = 0`, choose `$in2`.
-
-### Why use the ternary operator?
-
-Instead of writing several individual gates, the selection behavior can be expressed directly.
-
-This makes the TL-Verilog description short and easy to understand.
-
-### Screenshot
-
-`![Multiplexer](screenshots/03_multiplexer.png)`
-
----
-
-# 8. Exercise 3 – Vector Operations
-
-A vector is a group of bits treated as a single signal.
-
-Example:
-
-```text
-$out[4:0] = $in1[3:0] + $in2[3:0];
-```
-
-### Understanding the command
-
-```text
-$in1[3:0]
-```
-
-represents a 4-bit value.
-
-The same applies to `$in2[3:0]`.
-
-The output is:
-
-```text
-$out[4:0]
-```
-
-which is 5 bits wide.
-
-### Why is the output 5 bits?
-
-Two 4-bit numbers can produce a 5-bit result.
-
-For example:
-
-```text
-1111 + 0001 = 10000
-```
-
-Therefore, an additional bit is required to store the carry.
-
-### Why is this exercise important?
-
-Vector operations are fundamental in processor datapaths because processors operate on groups of bits rather than individual bits.
-
-### Screenshot
-
-`![Vector Operations](screenshots/04_vector_operations.png)`
-
----
-
-# 9. Exercise 4 – Combinational Calculator
-
-The next exercise combines several arithmetic operations into one datapath.
-
-The calculator performs:
-
-1. Addition
-2. Subtraction
-3. Multiplication
-4. Division
-
-The operation is selected using a **2-bit opcode**.
-
-### Opcode Mapping
-
-| Opcode | Operation |
-|---|---|
-| `2'b00` | Addition |
-| `2'b01` | Subtraction |
-| `2'b10` | Multiplication |
-| `2'b11` | Division |
-
-### TL-Verilog
-
-```text
-|calc
-   @1
-      $reset = *reset;
-
-      $val1[31:0] = $rand1[3:0];
-      $val2[31:0] = $rand2[3:0];
-      $op[1:0]    = $rand3[1:0];
-
-      $sum[31:0]  = $val1 + $val2;
-      $diff[31:0] = $val1 - $val2;
-      $prod[31:0] = $val1 * $val2;
-
-      $qout[31:0] = ($val2 != 0) ?
-                     ($val1 / $val2) :
-                     32'hDEAD_BEEF;
-```
-
-### Why is `|calc` used?
-
-```text
-|calc
-```
-
-creates a pipeline scope named `calc`.
-
-It groups the calculator logic into one logical design section.
-
-### Why is `@1` used?
-
-```text
-@1
-```
-
-places the operations in pipeline stage 1.
-
-This tells TL-Verilog when the operation belongs in the pipeline.
-
-### Why is `$reset = *reset` used?
-
-`*reset` represents the reset signal coming from the external/SystemVerilog interface.
-
-The assignment maps that signal into the TL-Verilog pipeline signal `$reset`.
-
-### Why are `[31:0]` widths used?
-
-The calculator uses 32-bit signals so that the arithmetic results have sufficient width.
-
-### Why is the division check necessary?
-
-```text
-($val2 != 0)
-```
-
-checks whether the divisor is zero.
-
-Division by zero is invalid, so the design returns:
-
-```text
-32'hDEAD_BEEF
-```
-
-instead of attempting the division.
-
-### Output Selection
-
-```text
-$out[31:0] = ($op[1:0] == 2'b00) ? $sum :
-             ($op[1:0] == 2'b01) ? $diff :
-             ($op[1:0] == 2'b10) ? $prod :
-                                    $qout;
-```
-
-The arithmetic results are calculated, and the opcode decides which result reaches `$out`.
-
-### Why is this exercise important?
-
-This exercise demonstrates how multiple arithmetic blocks can be combined into a simple datapath and controlled using an opcode.
-
-This concept is directly relevant to processor ALUs.
-
-### Screenshot
-
-`![Combinational Calculator](screenshots/05_combinational_calculator.png)`
-
----
-
-# 10. Exercise 5 – Sequential Logic
-
-Combinational circuits depend only on current inputs.
-
-Sequential circuits also depend on **previously stored values**.
-
-Sequential hardware uses storage elements such as flip-flops and operates with a clock.
-
-### Why is a clock required?
-
-The clock provides a timing reference.
-
-At a clock edge, sequential elements capture new values and retain them until the next update.
-
-### Reset
-
-Reset initializes the circuit to a known state.
-
-Without reset, stored values may begin in an undefined state.
-
-### Screenshot
-
-`![Sequential Logic](screenshots/06_sequential_logic.png)`
-
----
-
-# 11. Exercise 6 – Fibonacci Sequence
-
-The Fibonacci sequence follows:
-
-```text
-F(n) = F(n-1) + F(n-2)
-```
-
-The TL-Verilog implementation is:
-
-```text
-$num[31:0] = $reset ? 1 : (>>1$num + >>2$num);
-```
-
-### Understanding each part
-
-```text
-$num[31:0]
-```
-
-is the 32-bit output signal.
-
-```text
-$reset ? 1 : ...
-```
-
-means that when reset is active, the value becomes `1`.
-
-```text
->>1$num
-```
-
-refers to the value of `$num` from one cycle earlier.
-
-```text
->>2$num
-```
-
-refers to the value from two cycles earlier.
-
-Therefore:
-
-```text
->>1$num + >>2$num
-```
-
-generates the next Fibonacci value.
-
-### Why use `>>1` and `>>2`?
-
-These references allow the designer to access previous pipeline values without manually creating separate registers for every delay.
-
-This is one of the useful features of TL-Verilog.
-
-### Screenshot
-
-`![Fibonacci Circuit](screenshots/07_fibonacci.png)`
-
----
-
-# 12. Exercise 7 – Counter
-
-A counter increases its value once per clock cycle.
-
-```text
-$num[31:0] = $reset ? 0 : (>>1$num + 1);
-```
-
-### Operation
-
-When reset is active:
-
-```text
-$num = 0
-```
-
-Otherwise:
-
-```text
-previous value + 1
-```
-
-is generated.
-
-### Why is this useful?
-
-Counters are common in processors and digital systems for:
-
-- Timing
-- Address generation
-- Instruction sequencing
-- Event counting
-- Control operations
-
-### Screenshot
-
-`![Counter](screenshots/08_counter.png)`
-
----
-
-# 13. Exercise 8 – Sequential Calculator
-
-The combinational calculator was modified to introduce sequential behavior.
-
-The important change is:
-
-```text
-$val1[31:0] = >>1$out;
-```
-
-### What does this mean?
-
-The first operand is now taken from the previous cycle's output.
-
-Therefore, the current calculation depends on an earlier result.
-
-This creates a feedback relationship.
-
-### Why is this different from the combinational calculator?
-
-In the combinational version, the output depends only on the current inputs.
-
-In the sequential version, the output also depends on a previous value.
-
-This demonstrates how state is introduced into a hardware design.
-
-### Screenshot
-
-`![Sequential Calculator](screenshots/09_sequential_calculator.png)`
-
----
-
-# 14. Exercise 9 – Pipelined Pythagoras Calculation
-
-Pipelining is one of the most important concepts introduced in Day 03.
-
-The calculation used is:
-
-```text
-c = sqrt(a² + b²)
-```
-
-Instead of performing everything in one clock cycle, the operation is divided into three stages.
-
-| Stage | Operation |
-|---|---|
-| `@1` | Calculate `a²` and `b²` |
-| `@2` | Add the squared values |
-| `@3` | Calculate square root |
-
-### TL-Verilog
-
-```text
-|calc
-   @1
-      $aa_sq[7:0] = $aa[3:0] ** 2;
-      $bb_sq[7:0] = $bb[3:0] ** 2;
-
-   @2
-      $cc_sq[8:0] = $aa_sq + $bb_sq;
-
-   @3
-      $cc[4:0] = sqrt($cc_sq);
-```
-
-### Why use `@1`, `@2`, and `@3`?
-
-These symbols define the timing stages.
-
-The designer is explicitly saying:
-
-- First perform the squares.
-- Then perform the addition.
-- Finally calculate the square root.
-
-TL-Verilog uses these stage assignments to infer the required pipeline connections.
-
-### Why pipeline this calculation?
-
-Without pipelining, the entire calculation would have to complete within one clock cycle.
-
-By dividing it into stages, the amount of combinational work in each stage is reduced.
-
-Once the pipeline is full, multiple transactions can be processed at the same time in different
+$out = !$in1;
