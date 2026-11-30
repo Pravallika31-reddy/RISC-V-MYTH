@@ -1,221 +1,337 @@
 
 # Day 03 – Digital Logic Design Using TL-Verilog
 
-**Workshop:** RISC-V Based MYTH Workshop  
-**Instructor:** Steve Hoover – Founder, Redwood EDA  
-**Platform:** Makerchip IDE  
-**Hardware Description Language:** Transaction-Level Verilog (TL-Verilog)
+## Workshop Information
+
+| Detail | Description |
+|---|---|
+| Workshop | RISC-V Based MYTH Workshop |
+| Instructor | Steve Hoover – Founder, Redwood EDA |
+| Platform | Makerchip IDE |
+| Hardware Description Language | Transaction-Level Verilog (TL-Verilog) |
+| Day | 03 |
 
 ---
 
-## 1. Introduction
+# 1. Introduction
 
-Day 03 of the RISC-V MYTH Workshop focused on understanding digital logic design and implementing hardware circuits using Transaction-Level Verilog (TL-Verilog).
+Day 03 of the RISC-V Based MYTH Workshop focused on digital logic design using Transaction-Level Verilog (TL-Verilog).
 
-The session started with fundamental logic gates and gradually progressed towards combinational circuits, sequential logic, pipelining, validity-based control, and hierarchical hardware design.
+The session introduced the fundamentals of digital circuits and demonstrated how hardware functionality can be described, simulated, and visualized using Makerchip IDE.
 
-The practical exercises were performed using the **Makerchip IDE**, an online platform that supports TL-Verilog coding, compilation, simulation, waveform analysis, and automatic pipeline visualization.
+The learning progressed from basic logic gates to arithmetic circuits, multiplexers, sequential logic, pipelining, and transaction-based hardware design.
 
-### Learning Objectives
+An important part of the session was understanding how hardware operations are organized across pipeline stages and how TL-Verilog helps describe these operations.
 
-- Understand fundamental digital logic gates and Boolean expressions.
-- Implement combinational circuits using TL-Verilog.
-- Understand arithmetic circuits and multiplexers.
-- Explore sequential circuits, flip-flops, and counters.
-- Learn pipeline stages and retiming.
-- Understand latency, throughput, and high-frequency design.
-- Implement validity-based pipeline control.
-- Explore clock gating and power optimization concepts.
-- Understand hierarchical scopes and hardware replication.
-- Use Makerchip visualization tools to analyze hardware designs.
+## Learning Objectives
+
+- Understand fundamental digital logic operations.
+- Explore combinational and sequential circuit design.
+- Implement arithmetic operations using hardware descriptions.
+- Understand signal widths and vector operations.
+- Learn the basics of TL-Verilog syntax.
+- Understand pipeline stages, latency, and throughput.
+- Explore validity and transaction-based design.
+- Compare SystemVerilog and TL-Verilog.
 
 ---
 
-## 2. Digital Logic Fundamentals
+# 2. Understanding TL-Verilog
 
-Digital logic is the foundation of digital electronic systems. It operates using two binary states:
+## 2.1 What is TL-Verilog?
 
-- Logic 0 – LOW
-- Logic 1 – HIGH
+TL-Verilog stands for Transaction-Level Verilog. It is an extension of Verilog designed to make hardware design easier, particularly when working with pipelined architectures.
 
-Logic gates are the basic building blocks used to perform Boolean operations.
+Traditional RTL descriptions often require designers to manage pipeline registers and signal movement explicitly.
 
-### 2.1 Fundamental Logic Gates
+TL-Verilog introduces a transaction-oriented approach that helps organize signals and operations across pipeline stages.
 
-The seven basic logic gates are:
+## 2.2 Why is TL-Verilog Used?
+
+In digital hardware, complex operations are often divided into smaller stages.
+
+TL-Verilog helps:
+- Represent pipeline stages clearly.
+- Organize signals according to transactions.
+- Reduce manual pipeline bookkeeping.
+- Describe hardware operations in a structured way.
+- Explore pipeline behavior through Makerchip visualization.
+
+## 2.3 Introduction to Makerchip IDE
+
+Makerchip is an online development environment used to write, simulate, and visualize hardware designs.
+
+It provides an environment for experimenting with TL-Verilog and observing the behavior of digital circuits.
+
+![Makerchip IDE](https://github.com/user-attachments/assets/f2000919-bb9a-4194-9b74-461de7abd5cc)
+
+**Understanding the interface:**
+
+- **Code Editor:** Used to write the TL-Verilog description.
+- **Simulation:** Executes the design and helps verify its behavior.
+- **Waveform Viewer:** Displays signal changes over time.
+- **Visualization:** Helps inspect the design and its behavior.
+
+The platform was used to implement and understand the digital logic concepts covered during the session.
+
+---
+
+# 3. Learning Modules
+
+## Module 1 – Basic Digital Logic Gates
+
+Digital logic gates are the fundamental building blocks of digital electronic circuits.
+
+They operate on binary inputs, 0 and 1, and generate binary outputs according to Boolean expressions.
+
+### Types of Logic Gates
 
 | Gate | Boolean Expression | Function |
 |---|---|---|
-| AND | Y = A · B | HIGH when both inputs are HIGH |
-| OR | Y = A + B | HIGH when at least one input is HIGH |
-| NOT | Y = A' | Inverts the input |
-| NAND | Y = (A · B)' | Complement of AND |
-| NOR | Y = (A + B)' | Complement of OR |
-| XOR | Y = A ⊕ B | HIGH when inputs are different |
-| XNOR | Y = (A ⊕ B)' | HIGH when inputs are equal |
+| AND | A & B | Output is 1 when both inputs are 1 |
+| OR | A \| B | Output is 1 when at least one input is 1 |
+| NOT | ~A | Inverts the input |
+| NAND | ~(A & B) | Inverted AND operation |
+| NOR | ~(A \| B) | Inverted OR operation |
+| XOR | A ^ B | Output is 1 when inputs are different |
+| XNOR | ~(A ^ B) | Output is 1 when inputs are equal |
 
-### 2.2 Combined Truth Table
+### Understanding the Code
 
-| A | B | AND | OR | NAND | NOR | XOR | XNOR |
-|---|---|---|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 1 | 1 | 0 | 1 |
-| 0 | 1 | 0 | 1 | 1 | 0 | 1 | 0 |
-| 1 | 0 | 0 | 1 | 1 | 0 | 1 | 0 |
-| 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 |
+Example of a basic AND operation in TL-Verilog:
 
-**NOT Gate**
+```verilog
+$out = $a & $b;
+```
 
-| A | NOT A |
-|---|---|
-| 0 | 1 |
-| 1 | 0 |
+**Line-by-line explanation:**
 
-### 2.3 Boolean Operators in Verilog
+- `$a` represents the first input signal.
+- `$b` represents the second input signal.
+- `&` performs the bitwise AND operation.
+- `$out` stores the result.
 
-| Operation | Operator | Example |
+**How does it work?**
+
+If both inputs are 1, the output becomes 1. For all other input combinations, the output is 0.
+
+| A | B | AND Output |
 |---|---|---|
-| Bitwise AND | `&` | `A & B` |
-| Bitwise OR | `\|` | `A \| B` |
-| Bitwise NOT | `~` | `~A` |
-| XOR | `^` | `A ^ B` |
-| XNOR | `~^` | `A ~^ B` |
-| Logical AND | `&&` | `A && B` |
-| Logical OR | `\|\|` | `A \|\| B` |
-| Logical NOT | `!` | `!A` |
-| Equality | `==` | `A == B` |
-| Conditional | `?:` | `S ? A : B` |
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
 
-**Bitwise vs Logical Operations**
+**Why is it used?**
 
-- Bitwise operators operate on individual bits of a vector.
-- Logical operators evaluate conditions and produce a single Boolean result.
+Logic gates are used to construct arithmetic circuits, control circuits, processors, memory systems, and other digital hardware.
+
+### Practical Implementation
+
+![Logic Gates](https://github.com/user-attachments/assets/0a5820c2-40b0-434f-b8f9-22f1c3f412a3)
+
+**Observation:**
+
+The implementation demonstrates how different Boolean operations generate outputs based on their input combinations.
+
+It provides the foundation for understanding more complex digital circuits.
 
 ---
 
-## 3. Combinational Logic Design
+## Module 2 – Boolean Operators in TL-Verilog
 
-A combinational circuit is a circuit whose output depends only on its current inputs.
+Boolean operators are used to perform logical and bitwise operations on signals.
 
-It does not store previous values and does not require a clock for its logical operation.
+### Common Operators
 
-Examples:
-- Adders
-- Multiplexers
-- Encoders
-- Decoders
-- Comparators
+| Operator | Operation | Example |
+|---|---|---|
+| `&` | AND | `$a & $b` |
+| `|` | OR | `$a \| $b` |
+| `~` | NOT | `~$a` |
+| `^` | XOR | `$a ^ $b` |
 
-### 3.1 Full Adder
-
-A full adder is a combinational circuit that adds three single-bit inputs.
-
-**Inputs:**
-- A – First input
-- B – Second input
-- Cin – Carry input
-
-**Outputs:**
-- Sum – Addition result
-- Cout – Carry output
-
-**Truth Table**
-
-| A | B | Cin | Sum | Cout |
-|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 1 | 0 |
-| 0 | 1 | 0 | 1 | 0 |
-| 0 | 1 | 1 | 0 | 1 |
-| 1 | 0 | 0 | 1 | 0 |
-| 1 | 0 | 1 | 0 | 1 |
-| 1 | 1 | 0 | 0 | 1 |
-| 1 | 1 | 1 | 1 | 1 |
-
-**Boolean Expressions**
+### Example
 
 ```verilog
-Sum  = A ^ B ^ Cin;
-Cout = (A & B) | (B & Cin) | (A & Cin);
+$out = $a ^ $b;
 ```
 
-**Multi-bit Adder**
+**Explanation:**
 
-Multiple full adders can be connected in cascade to construct a ripple-carry adder.
+This statement performs an XOR operation between two input signals.
 
-The carry output of one stage becomes the carry input of the next stage.
+The output becomes 1 when the inputs are different and 0 when they are equal.
 
-For example, four full adders can construct a 4-bit ripple-carry adder.
+**Why is it used?**
 
-### 3.2 Multiplexer (MUX)
+XOR is commonly used in adders, parity generators, error detection circuits, and comparison logic.
 
-A multiplexer is a combinational circuit that selects one input from multiple inputs using select signals.
+---
 
-**2:1 Multiplexer**
+## Module 3 – Arithmetic Circuit Design
 
-Inputs: X1, X2  
-Select: S  
-Output: F
+Arithmetic circuits perform mathematical operations using digital logic gates.
 
-**Truth Table**
+They are important components of the Arithmetic Logic Unit (ALU) inside a processor.
 
-| S | Output |
+### 3.1 Half Adder
+
+A half adder adds two single-bit binary inputs and generates two outputs:
+
+- Sum
+- Carry
+
+The Boolean expressions are:
+
+```verilog
+$sum   = $a ^ $b;
+$carry = $a & $b;
+```
+
+**Code explanation:**
+
+- XOR calculates the sum bit.
+- AND calculates the carry bit.
+- Both outputs are generated from the two input signals.
+
+| A | B | Sum | Carry |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+**Why is it used?**
+
+A half adder is used as a basic building block for binary addition.
+
+### 3.2 Full Adder
+
+A full adder adds three binary inputs:
+
+- A
+- B
+- Carry input (Cin)
+
+It generates Sum and Carry output.
+
+```verilog
+$sum   = $a ^ $b ^ $cin;
+$carry = ($a & $b) | ($b & $cin) | ($a & $cin);
+```
+
+**Code explanation:**
+
+- The XOR operations calculate the sum.
+- The AND operations identify conditions that generate a carry.
+- The OR operation combines the carry conditions.
+
+**How does it work?**
+
+A full adder considers the two input bits and the carry received from the previous stage.
+
+**Why is it used?**
+
+Full adders are used in arithmetic units, processors, and multi-bit binary addition circuits.
+
+### 3.3 Ripple Carry Adder
+
+A ripple carry adder connects multiple full adders in sequence.
+
+The carry generated by one full adder becomes the carry input of the next full adder.
+
+**How does it work?**
+
+1. The first stage adds the least significant bits.
+2. It generates a sum and carry.
+3. The carry moves to the next stage.
+4. The process continues until all bits are added.
+
+**Why is it used?**
+
+It provides a simple method for performing multi-bit binary addition.
+
+One limitation is that carry propagation through multiple stages can increase the overall delay.
+
+---
+
+## Module 4 – Multiplexer Design
+
+A multiplexer (MUX) is a combinational circuit that selects one input from multiple inputs using a select signal.
+
+### 4.1 Understanding a 2:1 MUX
+
+A 2:1 multiplexer contains:
+
+- Two data inputs.
+- One select input.
+- One output.
+
+### Truth Table
+
+| Select | Output |
 |---|---|
-| 0 | X2 |
-| 1 | X1 |
+| 0 | Input 0 |
+| 1 | Input 1 |
 
-**Boolean Expression**
-
-```verilog
-F = (S & X1) | (~S & X2);
-```
-
-**TL-Verilog Implementation**
+### TL-Verilog Code
 
 ```verilog
-$out = $sel ? $in1 : $in2;
+$out = $sel ? $in1 : $in0;
 ```
 
-- When `$sel = 1`, the output selects `$in1`.
-- When `$sel = 0`, the output selects `$in2`.
+### Line-by-Line Explanation
 
-A larger multiplexer can be constructed using multiple smaller multiplexers.
+- `$out` represents the output.
+- `$sel` represents the select signal.
+- `?` checks the condition.
+- `$in1` is selected when `$sel` is 1.
+- `$in0` is selected when `$sel` is 0.
+- `:` separates the two possible results.
 
-### 3.3 Combinational Calculator
+### How Does It Work?
 
-A combinational calculator was implemented to perform four arithmetic operations.
+The select signal controls which input reaches the output.
 
-1. Addition
-2. Subtraction
-3. Multiplication
-4. Division
+For example:
 
-The operation is selected using a 2-bit opcode.
+If `$sel = 0`, the output follows `$in0`.
 
-**TL-Verilog Implementation**
+If `$sel = 1`, the output follows `$in1`.
 
-```verilog
-|calc
-   @1
-      $reset = *reset;
+### Why is a MUX Used?
 
-      $val1[31:0] = $rand1[3:0];
-      $val2[31:0] = $rand2[3:0];
-      $op[1:0] = $rand3[1:0];
+Multiplexers are used in:
+- Data selection circuits.
+- Processor datapaths.
+- Register input selection.
+- Communication systems.
+- ALU input selection.
 
-      $sum[31:0]  = $val1 + $val2;
-      $diff[31:0] = $val1 - $val2;
-      $prod[31:0] = $val1 * $val2;
+### Practical Implementation
 
-      $qout[31:0] = ($val2 != 0) ?
-                     ($val1 / $val2) : 32'hDEAD_BEEF;
+![Multiplexer](https://github.com/user-attachments/assets/53b7ff53-7f84-477d-af88-b9dc08b02b62)
 
-      $out[31:0] = ($op == 2'b00) ? $sum  :
-                   ($op == 2'b01) ? $diff :
-                   ($op == 2'b10) ? $prod :
-                                    $qout;
-```
+**Observation:**
 
-**Opcode Mapping**
+The output changes according to the select signal. This demonstrates how conditional expressions implement data selection in hardware.
+
+---
+
+## Module 5 – Combinational Calculator
+
+A combinational circuit produces its output based on the current input values.
+
+It does not store previous results.
+
+A calculator circuit demonstrates how different arithmetic operations can be selected using an opcode.
+
+### Understanding the Opcode
+
+An opcode is a control signal that determines which operation the circuit should perform.
+
+A 2-bit opcode can represent four different operations.
 
 | Opcode | Operation |
 |---|---|
@@ -224,778 +340,618 @@ The operation is selected using a 2-bit opcode.
 | 10 | Multiplication |
 | 11 | Division |
 
-All arithmetic results are calculated in parallel. The opcode determines which result is selected as the output.
-
-A zero-divisor check is included to avoid division by zero.
-
----
-
-## 4. Makerchip IDE Introduction
-
-Makerchip is an online hardware design platform used to write, compile, simulate, and visualize TL-Verilog designs.
-
-### Features
-
-- TL-Verilog code editor
-- Compilation and error reporting
-- Waveform simulation
-- NAV-TLV pipeline diagram
-- RTL and Timing Abstract views
-- VIZ graphical visualization
-
-The initial exercise involved opening the Pythagoras example and exploring the Makerchip environment.
-
-**Screenshot – Makerchip IDE**
-
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f2000919-bb9a-4194-9b74-461de7abd5cc" />
-
-
----
-
-## 5. TL-Verilog Combinational Implementations
-
-TL-Verilog provides a simplified way of expressing hardware operations using pipeline signals.
-
-Signals are generally represented using the `$` prefix.
-
-### 5.1 Basic Logic Operations
-
-**Implementation**
+### Example TL-Verilog Code
 
 ```verilog
-$out = !$in1;          // NOT
-$out = $in1 && $in2;   // Logical AND
-$out = $in1 || $in2;   // Logical OR
-$out = $in1 ^ $in2;    // XOR
+$mux_result = $opcode == 2'b00 ? $a + $b :
+              $opcode == 2'b01 ? $a - $b :
+              $opcode == 2'b10 ? $a * $b :
+              ($b != 0) ? $a / $b : 0;
 ```
 
-These expressions demonstrate basic Boolean operations using TL-Verilog.
+### Code Explanation
 
-<img width="1920" height="969" alt="logic gates" src="https://github.com/user-attachments/assets/0a5820c2-40b0-434f-b8f9-22f1c3f412a3" />
+- `$opcode` determines the selected operation.
+- `2'b00` selects addition.
+- `2'b01` selects subtraction.
+- `2'b10` selects multiplication.
+- `2'b11` selects division.
+- `$b != 0` checks whether the divisor is nonzero.
+- The final conditional prevents an invalid division-by-zero operation.
 
+### How Does It Work?
 
-### 5.2 Vector Operations
+The circuit checks the opcode and selects the corresponding arithmetic expression.
 
-A vector is a group of bits represented as a single signal.
+The selected expression produces the output.
 
-**Implementation**
+### Why is it Used?
+
+This concept is similar to operation selection inside an ALU.
+
+An ALU performs arithmetic and logical operations based on control signals generated by the processor.
+
+---
+
+## Module 6 – Signal Width and Vector Operations
+
+Digital hardware processes information in binary form.
+
+A signal can represent one bit or multiple bits.
+
+The number of bits assigned to a signal is called its width.
+
+### Example TL-Verilog Code
 
 ```verilog
 $out[4:0] = $in1[3:0] + $in2[3:0];
 ```
 
-**Signal Interpretation**
+### Code Explanation
 
-| Signal | Width | Description |
-|---|---|---|
-| `$in1[3:0]` | 4 bits | First operand |
-| `$in2[3:0]` | 4 bits | Second operand |
-| `$out[4:0]` | 5 bits | Addition result |
+- `$in1[3:0]` represents a 4-bit input.
+- `$in2[3:0]` represents another 4-bit input.
+- `[3:0]` identifies the bit range.
+- Both inputs are added.
+- `$out[4:0]` provides a 5-bit output.
 
-A 5-bit output is required because adding two 4-bit unsigned numbers can generate a carry.
+### Why is the Output 5 Bits?
 
-**Screenshot – Vector Operations**
+The maximum unsigned value of a 4-bit number is 15.
 
-<img width="1920" height="918" alt="vector" src="https://github.com/user-attachments/assets/2f7c0ba0-250a-4260-95da-bdf8efeb9307" />
+When two 4-bit values are added:
 
+15 + 15 = 30
 
-### 5.3 Multiplexer Implementation
+The binary representation of 30 requires 5 bits.
 
-```verilog
-$out = $sel ? $in1 : $in2;
-```
+Therefore, the output must have enough width to represent the carry and final result.
 
-This conditional expression implements a 2:1 multiplexer.
+### Practical Implementation
 
-<img width="1920" height="965" alt="mux" src="https://github.com/user-attachments/assets/53b7ff53-7f84-477d-af88-b9dc08b02b62" />
+![Vector Operations](https://github.com/user-attachments/assets/2f7c0ba0-250a-4260-95da-bdf8efeb9307)
 
+**Observation:**
 
-## 6. Sequential Logic Design
+This activity demonstrates how bit ranges define signal widths and how arithmetic results may require additional bits.
 
-Sequential circuits depend on both present inputs and previously stored values.
+**Applications:**
 
-Unlike combinational circuits, they contain memory elements and use a clock to synchronize state changes.
+- ALU design.
+- Arithmetic operations.
+- Register design.
+- Data-path implementation.
+- Binary number processing.
 
-Examples:
-- Flip-flops
-- Registers
-- Counters
-- Shift registers
+---
 
-### 6.1 Clock and Flip-Flops
+## Module 7 – Sequential Logic and Flip-Flops
 
-A flip-flop is a sequential storage element that stores one bit of information.
+Sequential circuits depend on both present inputs and previously stored information.
 
-It captures input data at a specified clock edge.
+Unlike combinational circuits, they contain memory elements.
 
-**Important Concepts**
+### Important Concepts
 
-- Clock: Synchronizes sequential operations.
-- Reset: Initializes the circuit to a known state.
-- State: The currently stored value.
-- Feedback: Uses a previous output as an input for the next operation.
+**Clock:**
 
-### 6.2 Fibonacci Sequence
+A clock is a periodic signal used to synchronize sequential operations.
 
-The Fibonacci sequence demonstrates how sequential circuits use previous values to calculate new values.
+**Flip-Flop:**
 
-Mathematical expression:
+A flip-flop stores one bit of information and updates its state according to the clock.
+
+**Register:**
+
+A register is a collection of flip-flops used to store multiple bits.
+
+**Feedback:**
+
+Feedback occurs when a circuit uses its previous output as an input for future computation.
+
+### Combinational vs Sequential Logic
+
+| Combinational Logic | Sequential Logic |
+|---|---|
+| Depends on current inputs | Depends on current inputs and stored state |
+| Does not require storage | Uses storage elements |
+| No clock required for basic operation | Usually clock-controlled |
+| Example: MUX | Example: Counter |
+
+### Why is Sequential Logic Used?
+
+It is essential for:
+- Registers.
+- Counters.
+- Processor state.
+- Memory systems.
+- Pipeline stages.
+- Control units.
+
+---
+
+## Module 8 – Fibonacci Sequence and Counter Design
+
+The Fibonacci sequence demonstrates the use of stored values and feedback in sequential circuits.
+
+### Fibonacci Rule
 
 ```text
 F(n) = F(n-1) + F(n-2)
 ```
-<img width="1920" height="972" alt="fibonacci" src="https://github.com/user-attachments/assets/48f25569-016c-4777-87a8-1493464f757d" />
 
-**TL-Verilog Implementation**
-
-```verilog
-$num[31:0] = $reset ? 1 : (>>1$num + >>2$num);
-```
-
-**Understanding the Code**
-
-| Expression | Meaning |
-|---|---|
-| `$num[31:0]` | 32-bit pipeline signal |
-| `$reset` | Reset condition |
-| `>>1$num` | Value from one cycle earlier |
-| `>>2$num` | Value from two cycles earlier |
-| `?:` | Conditional operator |
-
-The `>>` operator is used to refer to previous pipeline values.
-
-### 6.3 Counter Circuit
-
-A counter increments its stored value during successive clock cycles.
-
-**TL-Verilog Implementation**
-
-```verilog
-$num[31:0] = $reset ? 0 : (>>1$num + 1);
-```
-
-**Operation**
-
-1. Reset initializes the counter to zero.
-2. The previous value is incremented by one.
-3. The updated value is retained for the next cycle.
-
-
-This demonstrates sequential feedback.
-
-### 6.4 Sequential Calculator
-
-The combinational calculator was modified to introduce feedback.
-
-```verilog
-$val1[31:0] = >>1$out;
-$val2[31:0] = $rand2[3:0];
-$op[1:0]    = $rand3[1:0];
-```
-
-The previous output is used as the first operand in the next cycle.
-
-This converts the calculator into a sequential design.
-
----
-<img width="1920" height="972" alt="sequential calculator" src="https://github.com/user-attachments/assets/fd0cf5c7-d31b-45fc-989e-3814cfa426f1" />
-
-## 7. Pipelining and Pipeline Retiming
-
-### 7.1 Introduction to Pipelining
-
-Pipelining divides a large computation into smaller stages.
-
-Each stage performs a portion of the operation, and intermediate results move between stages through pipeline registers.
-
-**Advantages**
-
-- Increases potential operating frequency.
-- Improves transaction throughput.
-- Reduces combinational delay per stage.
-- Allows multiple transactions to be processed simultaneously.
-
-### 7.2 Pythagoras Pipeline
-
-The Pythagoras theorem is used to demonstrate a multi-stage pipeline.
-
-Mathematical expression:
+The sequence begins:
 
 ```text
-c = sqrt(a² + b²)
+0, 1, 1, 2, 3, 5, 8, 13, 21 ...
 ```
 
-The computation is divided into three stages.
+### How Does It Work?
 
-| Stage | Operation |
+1. The circuit starts with two initial values.
+2. The values are added.
+3. The result becomes the next sequence value.
+4. Previous values are updated.
+5. The process repeats across clock cycles.
+
+### Why is it Used?
+
+This example helps understand:
+- Sequential computation.
+- State storage.
+- Feedback paths.
+- Clock-based updates.
+- Dependency on previous values.
+
+### Practical Implementation
+
+![Fibonacci](https://github.com/user-attachments/assets/48f25569-016c-4777-87a8-1493464f757d)
+
+**Observation:**
+
+The sequence is generated over successive clock cycles. The circuit uses stored values to calculate the next result.
+
+### Counter Design
+
+A counter is a sequential circuit that changes its stored value according to a clock signal.
+
+For example:
+
+```text
+0 → 1 → 2 → 3 → 4 → 5 ...
+```
+
+Counters are used in timers, digital clocks, frequency dividers, and control circuits.
+
+---
+
+## Module 9 – Pipelining in Digital Design
+
+Pipelining is a technique in which a large operation is divided into smaller stages.
+
+Each stage performs a part of the complete computation.
+
+### Why is Pipelining Needed?
+
+A complex combinational operation can take a long time to complete.
+
+Dividing the operation into stages can reduce the amount of combinational work performed between registers.
+
+This can help improve the maximum operating frequency and increase throughput.
+
+### Important Pipeline Terms
+
+| Term | Explanation |
 |---|---|
-| Stage 1 | Calculate a² and b² |
-| Stage 2 | Add the squared values |
-| Stage 3 | Calculate the square root |
+| Pipeline Stage | A section of the complete operation |
+| Latency | Time taken for one transaction to complete |
+| Throughput | Number of transactions completed per unit time |
+| Critical Path | Longest combinational delay between sequential elements |
+| Retiming | Redistributing registers or pipeline boundaries to improve timing |
 
-**Pipeline Operation**
+### Example – Pythagoras Calculation
 
-- Stage 1 calculates the squares.
-- Stage 2 adds the intermediate results.
-- Stage 3 generates the final square root.
+The Pythagoras equation is:
 
-**Screenshot – Pythagoras Pipeline**
+```text
+c² = a² + b²
+```
 
-![Pythagoras Pipeline](images/pythagoras_pipeline.png)
+The calculation can be divided into stages:
 
-### 7.3 Pipeline Retiming
+**Stage 1:** Calculate the square of the first input.
 
-Pipeline retiming involves changing the distribution of operations across pipeline stages.
+**Stage 2:** Calculate the square of the second input.
 
-In TL-Verilog, `@` represents a pipeline stage.
+**Stage 3:** Add the intermediate results.
+
+### Why is This Useful?
+
+Instead of placing all operations in one large combinational path, the computation can be distributed across multiple stages.
+
+This helps improve timing and allows multiple transactions to be processed in an overlapping manner.
+
+---
+
+## Module 10 – Pipeline Retiming and Multi-Cycle Design
+
+Pipeline retiming is the process of changing the distribution of registers or pipeline boundaries to improve timing performance while preserving the intended functionality.
+
+### Understanding a Two-Stage Calculator
+
+A calculator operation can be divided into two stages.
+
+**Stage 1:**
+
+- Receive input values.
+- Perform an initial calculation.
+- Pass intermediate results to the next stage.
+
+**Stage 2:**
+
+- Receive intermediate results.
+- Complete the calculation.
+- Generate the final output.
+
+### Important Consideration
+
+When signals move through pipeline stages, related signals must remain aligned.
+
+For example, if an arithmetic result is delayed by one stage, its corresponding opcode must also be available at the correct stage.
+
+Otherwise, the circuit may apply the wrong operation to the result.
+
+### Why is It Used?
+
+- Helps organize complex operations.
+- Improves timing performance.
+- Supports multi-cycle computations.
+- Makes larger hardware designs easier to structure.
+
+---
+
+## Module 11 – Validity and Transaction Flow
+
+In a pipeline, data moves from one stage to another.
+
+However, not every clock cycle necessarily contains useful data.
+
+A valid signal indicates whether a transaction contains meaningful information.
+
+### Understanding Validity
+
+For example:
+
+| Clock Cycle | Data | Valid |
+|---|---|---|
+| 1 | Empty | 0 |
+| 2 | Transaction A | 1 |
+| 3 | Transaction B | 1 |
+| 4 | Empty | 0 |
+
+The valid signal helps the design identify which transactions should be processed.
+
+### Why is Validity Important?
+
+- Identifies meaningful data.
+- Controls pipeline transaction flow.
+- Helps prevent invalid results from being treated as useful outputs.
+- Supports correct operation in pipelined designs.
+
+### Additional Concepts
+
+**Validity Propagation:** Validity information moves along with the corresponding transaction.
+
+**Clock Gating:** A power-saving technique that controls clock activity for selected circuit regions. It is different from simply using a valid signal.
+
+**Accumulator:** A circuit that stores a running result and updates it using new input values.
+
+**$RETAIN:** A TL-Verilog construct used to retain a previous value under specified conditions.
+
+### Practical Implementation
+
+![Validity Calculator](https://github.com/user-attachments/assets/30d2a19a-e4b9-41c3-9959-2984a604e926)
+
+**Observation:**
+
+The validity-based design demonstrates how transaction information can be managed in a pipeline.
+
+It helps distinguish useful computation results from invalid or empty pipeline cycles.
+
+---
+
+## Module 12 – Hierarchical Design and Visualization
+
+Hierarchical design is a method of dividing a complex hardware system into smaller, organized sections.
+
+Each section performs a specific function.
+
+### NAV-TLV
+
+NAV-TLV is used to navigate the TL-Verilog design structure and inspect different scopes.
+
+### VIZ
+
+VIZ provides a visual representation of the design and its signals.
+
+It helps understand the relationship between different parts of a hardware description.
+
+### Hierarchical Organization
+
+A large hardware design can be divided into smaller blocks.
+
+For example:
+
+```text
+Processor
+    |
+    |-- ALU
+    |
+    |-- Control Unit
+    |
+    |-- Register File
+    |
+    |-- Memory Interface
+```
+
+### Coordinate-Based Replication
+
+Coordinate-based replication allows repeated structures to be represented in an organized manner.
+
+It is useful when working with repeated hardware structures.
+
+### Why is Hierarchical Design Used?
+
+- Improves code organization.
+- Makes complex designs easier to understand.
+- Encourages modular design.
+- Helps with debugging and design maintenance.
+
+---
+
+# 4. SystemVerilog vs TL-Verilog
+
+During the workshop, TL-Verilog was introduced using Makerchip IDE. Since SystemVerilog is also widely used in RTL design, understanding the differences between these languages is important.
+
+## 4.1 SystemVerilog
+
+SystemVerilog is an extension of Verilog used for hardware design and verification.
+
+It supports:
+- RTL design.
+- Combinational and sequential logic.
+- Data types such as `logic`.
+- `always_comb` and `always_ff` blocks.
+- Assertions and functional coverage.
+- UVM-based verification.
+
+It is widely used in ASIC and FPGA design and verification flows.
+
+## 4.2 TL-Verilog
+
+TL-Verilog is an extension of Verilog that provides a transaction-oriented way to describe hardware.
+
+It is especially useful for expressing pipelined designs.
+
+It supports:
+- Pipeline stage organization.
+- Transaction-based signal flow.
+- Structured pipeline descriptions.
+- Simplified pipeline bookkeeping.
+- Design visualization using Makerchip.
+
+## 4.3 Code Comparison – 2:1 Multiplexer
+
+**SystemVerilog:**
+
+```systemverilog
+module mux2 (
+    input  logic a,
+    input  logic b,
+    input  logic sel,
+    output logic y
+);
+
+always_comb begin
+    if (sel)
+        y = b;
+    else
+        y = a;
+end
+
+endmodule
+```
+
+**Explanation:**
+
+- `module` defines the hardware block.
+- `input` declares input signals.
+- `output` declares the output.
+- `logic` defines the signal data type.
+- `always_comb` describes combinational logic.
+- `if` checks the select condition.
+- When `sel` is 1, `y` receives `b`.
+- Otherwise, `y` receives `a`.
+
+**TL-Verilog:**
+
+```verilog
+$out = $sel ? $b : $a;
+```
+
+**Explanation:**
+
+- `$out` represents the output signal.
+- `$sel` represents the select signal.
+- `?` checks the condition.
+- `$b` is selected when the condition is true.
+- `$a` is selected when the condition is false.
+
+Both examples describe the same basic MUX functionality.
+
+## 4.4 Pipeline Description Comparison
+
+In SystemVerilog, pipeline registers are generally described explicitly.
 
 Example:
 
-```verilog
-@1
-   $aa_sq[31:0] = $aa * $aa;
+```systemverilog
+always_ff @(posedge clk) begin
+    stage1 <= input_data + 1;
+    stage2 <= stage1 * 2;
+end
 ```
 
-The square operation is assigned to stage 1.
+**Explanation:**
 
-Changing the stage assignments allows operations to be distributed across different stages.
+- `always_ff` describes sequential logic.
+- `posedge clk` triggers the block on the rising edge of the clock.
+- `stage1` stores the result of the first operation.
+- `stage2` stores the result using the previous registered value of `stage1`.
+- Nonblocking assignments (`<=`) are used for sequential updates.
 
-TL-Verilog automatically manages the required pipeline connections based on signal dependencies.
+In TL-Verilog, pipeline stages are expressed using stage markers such as `@1` and `@2`.
 
-### 7.4 High-Frequency Design
-
-Consider the complete Pythagoras calculation:
-
-```text
-c = sqrt(a² + b²)
-```
-
-If all operations are performed in one clock cycle, the circuit must complete:
-
-1. Squaring the first input.
-2. Squaring the second input.
-3. Adding both results.
-4. Computing the square root.
-
-This creates a longer combinational path.
-
-By dividing the calculation into three stages, the delay is distributed across the pipeline.
-
-**Example of Pipeline Execution**
-
-| Clock Cycle | Stage 1 | Stage 2 | Stage 3 |
-|---|---|---|---|
-| 1 | A | - | - |
-| 2 | B | A | - |
-| 3 | C | B | A |
-| 4 | D | C | B |
-
-Different transactions are processed simultaneously in different stages.
-
-**Important Terms**
-
-- Latency: Time taken by a transaction to travel from input to output.
-- Throughput: Number of transactions completed per unit time.
-- Critical Path: Longest combinational delay between sequential elements.
-- Clock Period: Minimum time allowed for a synchronous stage to complete its operation.
-
-Pipelining can improve throughput and operating frequency, but it may increase latency and hardware area.
-
----
-
-## 8. Pipeline Signals and Identifiers
-
-TL-Verilog uses specific symbols to represent pipeline scopes, hierarchical scopes, and timing relationships.
-
-| Notation | Description |
-|---|---|
-| `$signal` | Pipeline signal |
-| `|name` | Pipeline scope |
-| `/name` | Hierarchical scope |
-| `@n` | Pipeline stage |
-| `?$valid` | Validity-based conditional scope |
-| `*reset` | External interface signal |
-| `>>1$signal` | Previous-cycle value |
-| `>>2$signal` | Value from two cycles earlier |
-
-### Pipeline Diagram Practice
-
-A pipeline diagram was reproduced using the Makerchip environment.
-
-The exercise involved understanding:
-
-- Pipeline stages.
-- Signal dependencies.
-- Unassigned values.
-- Movement of transactions across stages.
-
-The reproduced diagram contained four unassigned values and six pipeline stages, matching the structure demonstrated during the workshop.
-
-**Screenshot – Pipeline Diagram**
-
-![Pipeline Diagram](images/pipeline_retiming.png)
-
----
-
-## 9. Integrating Counter and Calculator Pipeline
-
-The counter and calculator exercises were combined to understand how multiple hardware operations can work together.
-
-The combined design demonstrates:
-
-- Sequential state.
-- Arithmetic operations.
-- Counter logic.
-- Pipeline stages.
-- Signal dependencies.
-- Waveform analysis.
-
-This exercise helped understand how multiple functional blocks can be organized within a single hardware design.
-
----
-
-## 10. Two-Cycle Calculator
-
-The calculator was further modified by dividing the operation into two pipeline stages.
-
-### Stage 1 – Arithmetic Operations
-
-- Obtain the operands.
-- Perform addition.
-- Perform subtraction.
-- Perform multiplication.
-- Perform division.
-
-### Stage 2 – Result Selection
-
-- Check the opcode.
-- Select the corresponding arithmetic result.
-- Generate the final output.
-
-**TL-Verilog Implementation**
+Illustrative structure:
 
 ```verilog
 |calc
-   @1
-      $reset = *reset;
+    @1
+        $stage1 = $in + 1;
 
-      $val1[31:0] = >>2$out;
-      $val2[31:0] = $rand2[3:0];
-      $op[1:0]    = $rand3[1:0];
-
-      $sum[31:0]  = $val1 + $val2;
-      $diff[31:0] = $val1 - $val2;
-      $prod[31:0] = $val1 * $val2;
-
-      $qout[31:0] = ($val2 != 0) ?
-                     ($val1 / $val2) : 32'hDEAD_BEEF;
-
-   @2
-      $cal[31:0] = ($op == 2'b00) ? $sum  :
-                   ($op == 2'b01) ? $diff :
-                   ($op == 2'b10) ? $prod :
-                                    $qout;
-
-      $out = ($reset) ? 32'b0 : $cal;
+    @2
+        $out = $stage1 * 2;
 ```
 
-The arithmetic calculations are assigned to stage 1, while the selection operation is assigned to stage 2.
+**Explanation:**
 
-**Note:** This is the conceptual two-stage datapath. The opcode and intermediate operands/results must be aligned with their corresponding transaction in the actual implementation.
+- `|calc` introduces a named scope.
+- `@1` identifies the first pipeline stage.
+- `$stage1` represents an intermediate signal.
+- `@2` identifies the second pipeline stage.
+- `$out` represents the final result.
 
-**Screenshot – Two-Cycle Calculator**
+This illustrates the stage-oriented approach. Exact signal-scope and pipeline alignment rules depend on the complete TL-Verilog design.
 
-![Two Cycle Calculator](images/two_cycle_calculator.png)
+## 4.5 Major Differences
+
+| Feature | SystemVerilog | TL-Verilog |
+|---|---|---|
+| Design approach | Conventional RTL | Transaction-oriented |
+| Syntax | Verilog-based | Extended Verilog |
+| Pipeline organization | Explicit RTL registers | Pipeline stage representation |
+| Sequential logic | `always_ff` and registers | Stage-based and state-related constructs |
+| Verification | Assertions, coverage, UVM | Not a replacement for SystemVerilog verification |
+| Common environment | ASIC and FPGA flows | Makerchip and TL-Verilog flows |
+| Main strength | RTL design and verification | Simplifying pipeline-oriented descriptions |
+
+## 4.6 Why Learn Both?
+
+SystemVerilog is important for conventional RTL design, simulation, and functional verification.
+
+TL-Verilog provides another way to understand hardware architecture, pipeline stages, and transaction flow.
+
+Learning both helps build a stronger foundation for digital design, processor development, and RTL engineering.
+
+**Important:** TL-Verilog does not replace SystemVerilog. They have different design approaches and applications.
 
 ---
 
-## 11. Validity in TL-Verilog
+# 5. Practical Work and Simulation
 
-Validity indicates whether a pipeline transaction contains meaningful data.
+The Makerchip IDE was used to write and explore TL-Verilog descriptions.
 
-It is particularly useful when designing pipelines because not every clock cycle necessarily contains a valid transaction.
+The practical activities included:
 
-**Syntax**
+- Writing Boolean expressions.
+- Exploring basic logic gates.
+- Implementing arithmetic operations.
+- Understanding MUX selection.
+- Working with signal widths.
+- Exploring sequential logic.
+- Understanding Fibonacci sequence generation.
+- Studying pipeline stages.
+- Observing transaction validity.
+- Exploring design visualization.
 
-```verilog
-?$valid
-   @1
-      // Logic for valid transactions
-```
+### Understanding Simulation and Waveforms
 
-When validity is asserted, the logic inside the scope is associated with a valid transaction.
+A waveform represents how digital signals change over time.
 
-When validity is deasserted, the transaction is treated as invalid.
+It helps observe:
+- Input signal changes.
+- Output responses.
+- Clock transitions.
+- Sequential updates.
+- Pipeline movement.
+- Validity signals.
 
-### 11.1 Advantages of Validity
+Waveforms are useful because they allow designers to verify whether a hardware design behaves as expected over time.
 
-- Identifies meaningful transactions.
-- Simplifies pipeline control.
-- Helps manage inactive pipeline cycles.
-- Supports conditional processing.
-- Helps avoid treating invalid data as meaningful results.
+---
 
-### 11.2 Validity and Clock Gating
+# 6. Technical Concepts to Remember
 
-Clock gating is a power optimization technique used to reduce unnecessary clock switching.
-
-The clock drives sequential elements such as flip-flops.
-
-Reducing unnecessary clock transitions can reduce dynamic power consumption.
-
-**Relationship between Validity and Clock Gating**
-
-| Validity | Clock Gating |
+| Concept | Main Purpose |
 |---|---|
-| Identifies meaningful transactions | Controls clock delivery |
-| Used for transaction management | Used for power optimization |
-| Controls validity-dependent logic | Controls sequential element clock activity |
-
-Validity can provide information useful for power optimization, but validity and clock gating are not the same thing.
-
----
-
-## 12. Pythagoras Pipeline with Validity
-
-The Pythagoras pipeline was extended by introducing validity-based control.
-
-This exercise combines pipeline stages, reset handling, and sequential accumulation.
-
-### 12.1 TL-Verilog and SystemVerilog Sections
-
-**TL-Verilog Version**
-
-```verilog
-\m5_TLV_version 1d: tl-x.org
-```
-
-Specifies the TL-Verilog version information.
-
-**SystemVerilog Section**
-
-```verilog
-\SV
-   `include "sqrt32.v";
-   m4_include_lib(https://raw.githubusercontent.com/stevehoover/makerchip_examples/refs/heads/master/pythagoras_viz.tlv)
-
-   m5_makerchip_module
-```
-
-The SystemVerilog section allows conventional SystemVerilog declarations and external libraries to be included.
-
-- `sqrt32.v` provides square-root functionality.
-- `m4_include_lib` includes the external visualization library.
-- `m5_makerchip_module` provides Makerchip module infrastructure.
-
-**TL-Verilog Section**
-
-```verilog
-\TLV
-```
-
-This section contains the TL-Verilog design and pipeline logic.
-
-### 12.2 Reset Mapping
-
-```verilog
-$reset = *reset;
-```
-
-This connects the external reset interface signal to the TL-Verilog pipeline signal.
-
-### 12.3 Pythagoras Implementation
-
-```verilog
-|calc
-   ?$valid
-      @1
-         $aa_sq[7:0] = $aa[3:0] ** 2;
-         $bb_sq[7:0] = $bb[3:0] ** 2;
-
-      @2
-         $cc_sq[8:0] = $aa_sq + $bb_sq;
-
-      @3
-         $cc[4:0] = sqrt($cc_sq);
-```
-
-**Pipeline Breakdown**
-
-| Stage | Operation |
-|---|---|
-| @1 | Calculate the squares |
-| @2 | Add the squared values |
-| @3 | Calculate the square root |
-
-The validity scope associates the computation with valid transactions.
-
-### 12.4 Accumulating the Result
-
-```verilog
-@4
-   $tot_dist[63:0] = $reset ? '0 :
-                     $valid ? >>1$tot_dist + $cc :
-                              $RETAIN;
-```
-
-This maintains an accumulated distance.
-
-- During reset, the accumulator becomes zero.
-- For a valid transaction, the new distance is added to the previous total.
-- Otherwise, `$RETAIN` preserves the previous state.
-
-### 12.5 Visualization and Logging
-
-```verilog
-m5+pythagorean_viz_and_log(1)
-```
-
-This invokes the Pythagoras visualization and logging functionality.
-
-**Screenshot – Pythagoras with Validity**
-
+| Logic Gates | Perform basic Boolean operations |
+| Half Adder | Add two binary bits |
+| Full Adder | Add two bits and a carry input |
+| Ripple Carry Adder | Perform multi-bit addition |
+| Multiplexer | Select one input from multiple inputs |
+| Opcode | Select an operation |
+| Signal Width | Defines the number of bits |
+| Flip-Flop | Stores one bit |
+| Register | Stores multiple bits |
+| Counter | Changes state according to clock cycles |
+| Pipelining | Divides computation into stages |
+| Latency | Time taken to complete a transaction |
+| Throughput | Transactions processed per unit time |
+| Validity | Identifies meaningful transactions |
+| Retiming | Changes pipeline boundaries to improve timing |
 
 ---
 
-## 13. Two-Cycle Calculator with Validity
+# 7. Learning Outcomes
 
-The two-cycle calculator was extended using validity-based pipeline control.
+By completing Day 03, I gained an understanding of:
 
-The objective was to ensure that the output is considered meaningful only when the corresponding transaction is valid.
+1. Fundamental digital logic gates and Boolean expressions.
+2. Arithmetic circuit design using adders.
+3. Multiplexer operation and conditional selection.
+4. Signal widths and vector-based operations.
+5. Differences between combinational and sequential circuits.
+6. Flip-flops, registers, counters, and feedback.
+7. Fibonacci sequence generation using sequential logic.
+8. Pipeline stages, latency, throughput, and critical paths.
+9. Pipeline retiming and transaction alignment.
+10. Validity-based data processing.
+11. Hierarchical design and visualization.
+12. Differences between SystemVerilog and TL-Verilog.
 
-**Concepts Demonstrated**
-
-- Two-stage calculator architecture.
-- Arithmetic operations.
-- Opcode-based result selection.
-- Validity propagation.
-- Reset handling.
-- Pipeline output control.
-
-Validity helps distinguish meaningful results from inactive pipeline cycles.
-
-<img width="1920" height="989" alt="va;idity" src="https://github.com/user-attachments/assets/30d2a19a-e4b9-41c3-9959-2984a604e926" />
-
-
----
-
-## 14. Makerchip Visualization – VIZ Tab
-
-Makerchip provides graphical tools for understanding hardware simulation.
-
-The NAV-TLV diagram is generated automatically from the pipeline scopes, stage assignments, and signal dependencies.
-
-The VIZ tab provides a separate graphical visualization using visualization code.
-
-### 14.1 The `\viz_js` Block
-
-The `\viz_js` block allows custom JavaScript-based graphical visualization.
-
-It uses Fabric.js drawing functionality to display simulation data and graphical objects.
-
-### 14.2 Components of Visualization
-
-| Component | Purpose |
-|---|---|
-| `box` | Defines visualization area |
-| `init()` | Initializes graphical objects |
-| `render()` | Updates objects during simulation |
-| `where` | Defines visualization positioning |
-
-### 14.3 Accessing Signal Values
-
-```javascript
-'$out'.asInt()       // Read as integer
-'$valid'.asBool()    // Read as Boolean
-'$out'.asHexStr()    // Read as hexadecimal
-```
-
-Previous-stage signals can also be accessed using stage references.
-
-```javascript
-'>>1$out'
-```
-
-### 14.4 Calculator Visualization Example
-
-```javascript
-@2
-   $out[31:0] = ...;
-
-   \viz_js
-      box: {width: 260, height: 110, fill: "#fcf5ee", stroke: "gray"},
-      init() {
-         return {
-            txt: new fabric.Text("", {
-               left: 10, top: 10,
-               fontSize: 16,
-               fontFamily: "Courier New",
-            })
-         }
-      },
-      render() {
-         this.obj.txt.set({text:
-            "val1: " + '$val1'.asInt() + "\n" +
-            "val2: " + '$val2'.asInt() + "\n" +
-            "op:   " + '$op'.asInt() + "\n" +
-            "out:  " + '$out'.asInt()
-         })
-         return []
-      },
-```
-
-### 14.5 Steps to Enable Visualization
-
-1. Complete the TL-Verilog implementation.
-2. Compile the design.
-3. Verify that there are no compilation errors.
-4. Add the `\viz_js` block at the appropriate scope.
-5. Compile again.
-6. Open the VIZ tab.
-7. Run the simulation and observe the changing signal values.
-
-**Common Issue**
-
-If Makerchip displays "This model has no visualization", check whether a valid `\viz_js` block has been included.
-
-
-
-## 15. Hierarchical Design in TL-Verilog
-
-Hierarchy organizes a large hardware design into smaller and reusable structures.
-
-It allows repeated hardware operations to be represented without writing duplicate code.
-
-### 15.1 Scope Types
-
-| Notation | Description |
-|---|---|
-| `|name` | Pipeline scope |
-| `/name` | Hierarchical scope |
-| `@n` | Pipeline stage |
-
-### 15.2 Distance Calculation
-
-Consider calculating the distance from the origin:
-
-```text
-Distance = sqrt(x² + y²)
-```
-
-Instead of writing separate squaring logic for each coordinate, hierarchical replication allows the same logic to be instantiated for multiple coordinates.
-
-**TL-Verilog Implementation**
-
-```verilog
-\TLV
-   |calc
-      /coord[1:0]
-         @1
-            $sq[9:0] = $value[3:0] ** 2;
-
-      @2
-         $cc_sq[10:0] = /coord[0]$sq + /coord[1]$sq;
-
-      @3
-         $cc[4:0] = sqrt($cc_sq);
-```
-
-### 15.3 Understanding Hierarchical Replication
-
-```verilog
-/coord[1:0]
-```
-
-Creates two coordinate instances:
-
-```text
-/coord[0]
-/coord[1]
-```
-
-Each instance performs the same squaring operation independently.
-
-This is conceptually similar to using generate constructs or arrays of module instances in conventional Verilog.
-
-### 15.4 Accessing Hierarchical Signals
-
-Within the same scope:
-
-```verilog
-$sq
-```
-
-Accessing signals from different scopes:
-
-```verilog
-/coord[0]$sq
-/coord[1]$sq
-```
-
-These references allow results from different instances to be combined.
-
-### 15.5 Advantages of Hierarchical Design
-
-- Reduces repetitive code.
-- Supports hardware replication.
-- Improves design organization.
-- Makes complex designs easier to understand.
-- Improves scalability and maintainability.
-
-## 16. Important Concepts Learned
-
-| Topic | Concepts |
-|---|---|
-| Digital Logic | Logic gates, truth tables, Boolean algebra |
-| Combinational Logic | Full adders, multiplexers |
-| Arithmetic Circuits | Addition, subtraction, multiplication, division |
-| Vector Operations | Signal widths and bit vectors |
-| Sequential Logic | Clock, flip-flops, reset, feedback |
-| Sequential Circuits | Fibonacci sequence and counters |
-| Pipelining | Pipeline stages and registers |
-| Pipeline Performance | Latency, throughput, critical path |
-| Retiming | Redistribution of operations across stages |
-| Validity | Transaction management |
-| Power Optimization | Clock gating concepts |
-| Visualization | Waveforms, NAV-TLV, VIZ |
-| Hierarchical Design | Scope creation and hardware replication |
+The session helped connect digital logic fundamentals with practical hardware description and simulation.
 
 ---
 
-## 17. Key Takeaways
+# 8. Conclusion
 
-Day 03 provided practical experience in digital hardware design using TL-Verilog and Makerchip.
+Day 03 provided a practical introduction to digital logic design using TL-Verilog and Makerchip IDE.
 
-The major learning outcomes were:
+Starting from basic logic gates, the session gradually progressed towards arithmetic circuits, sequential logic, pipelining, and transaction-based design.
 
-1. Understanding how basic logic gates form complex digital circuits.
-2. Implementing combinational circuits such as full adders and multiplexers.
-3. Understanding the difference between combinational and sequential logic.
-4. Learning how flip-flops and feedback enable sequential operations.
-5. Understanding how pipelining improves throughput and operating frequency.
-6. Exploring validity-based transaction management.
-7. Understanding the relationship between validity and clock gating.
-8. Using Makerchip's NAV-TLV and VIZ tools to analyze hardware.
-9. Learning hierarchical design and hardware replication.
+Understanding the differences between SystemVerilog and TL-Verilog also helped connect conventional RTL design concepts with the pipeline-oriented approach introduced during the workshop.
+
+Overall, the session strengthened my understanding of digital hardware, RTL concepts, and the fundamentals required for processor architecture and hardware design.
 
 ---
 
-## 18. Conclusion
+# 9. Tools and References
 
-Day 03 established a foundation for understanding digital hardware architecture through practical TL-Verilog implementations.
-
-The workshop progressed from basic logic gates to combinational circuits, sequential systems, pipelined datapaths, validity-based control, and hierarchical design.
-
-One of the most important concepts learned was how TL-Verilog simplifies pipeline design by allowing operations to be described according to their intended stages.
-
-The exercises performed using Makerchip helped connect theoretical digital electronics concepts with practical hardware implementation.
-
-These concepts form an important foundation for understanding processor datapaths, control logic, and the internal organization of RISC-V processors.
+- **Makerchip IDE:** https://makerchip.com/
+- **Redwood EDA:** https://www.redwoodeda.com/
+- **RISC-V International:** https://riscv.org/
+- **Workshop:** RISC-V Based MYTH Workshop
 
 ---
 
-**Workshop:** RISC-V Based MYTH Workshop  
-**Day:** 03  
-**Instructor:** Steve Hoover  
-**Platform:** Makerchip IDE  
-**Technology:** TL-Verilog
+**Day 03 – Completed: Digital Logic Design Using TL-Verilog**
