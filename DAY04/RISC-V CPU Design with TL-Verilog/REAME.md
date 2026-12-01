@@ -1213,6 +1213,7 @@ and the result is transferred to:
 ```text
 x10 = 45
 ```
+<img width="1522" height="722" alt="image" src="https://github.com/user-attachments/assets/b2fac295-483d-4cab-b856-f884b989c5d8" />
 
 The corresponding register write-back is:
 
